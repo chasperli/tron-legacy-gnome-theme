@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # The containers use the current GNOME release. The weekly run shows when a
+    # new release breaks the theme, even without a commit.
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Completeness and linting
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Completeness and consistency
+        run: python3 tests/check.py
+      - name: Shell scripts
+        if: always()
+        run: shellcheck install.sh tests/*.sh tests/fixtures/podman
+      - name: Extension syntax
+        if: always()
+        run: |
+          for file in extension/*/*.js; do
+            node --input-type=module --check < "$file"
+          done
+
+  gtk:
+    name: GTK stylesheets
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 10
+    steps:
+      - name: Install packages
+        run: pacman -Syu --noconfirm --needed gtk3 gtk4 python-gobject xorg-server-xvfb xorg-xauth
+      - uses: actions/checkout@v7
+      - run: xvfb-run -a python3 tests/gtk.py
+
+  installer:
+    name: Installer and editors
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 10
+    steps:
+      - name: Install packages
+        run: |
+          pacman -Syu --noconfirm --needed dbus dconf glib2 gsettings-desktop-schemas \
+            gtksourceview5 librsvg neovim python python-gobject vim
+          useradd -m tron
+      - uses: actions/checkout@v7
+      - name: Install, apply, uninstall
+        run: runuser -u tron -- bash tests/installer.sh
+      - name: Editor color schemes
+        if: always()
+        run: bash tests/editors.sh
+
+  shell:
+    name: GNOME Shell
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 15
+    steps:
+      - name: Install packages
+        run: |
+          pacman -Syu --noconfirm --needed gnome-shell gnome-shell-extensions \
+            python-dbusmock python-gobject librsvg mesa adwaita-fonts
+      - uses: actions/checkout@v7
+      - name: Run GNOME Shell with the theme
+        run: bash tests/shell.sh shell-output
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gnome-shell
+          path: shell-output
+          if-no-files-found: ignore

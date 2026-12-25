@@ -1,0 +1,13 @@
+.tron-scroll { max-height: 480px; }
+.tron-container { spacing: 4px; }
+.tron-name { font-family: monospace; font-weight: bold; letter-spacing: 1px; color: #00F5FF; }
+.tron-label { font-family: monospace; font-size: 0.85em; color: #507080; }
+.tron-value { font-family: monospace; font-size: 0.85em; }
+.tron-value.tron-normal { color: #80E8F0; }
+.tron-value.tron-warning { color: #FF9500; }
+.tron-value.tron-critical { color: #FF5050; }
+.tron-trough { height: 4px; background-color: #003848; }
+.tron-bar { height: 4px; }
+.tron-bar.tron-normal { background-color: #00F5FF; }
+.tron-bar.tron-warning { background-color: #FF9500; }
+.tron-bar.tron-critical { background-color: #FF3030; }

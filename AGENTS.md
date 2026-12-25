@@ -6,24 +6,26 @@
 
 A GNOME theme inspired by the visual aesthetic of *Tron: Legacy*: dark, neon-cyan on black, across the whole desktop.
 
-**Status:** the repo contains only documentation so far. The structure below is planned. Update this file and the README roadmap when a component lands.
+**Supported version:** GNOME 51. The Shell theme, GTK themes, wallpapers, extension and installer were tested with it. The Ptyxis, GNOME Terminal and VS Code colors have not been tried in the apps yet.
 
-**Development environment:** Distrobox container on an Arch Linux host. The host runs KDE Plasma and had no GNOME Shell installed when this was written, so shell changes need a separate GNOME session or VM. Don't claim a shell change works unless it was tested there.
+**Development environment:** Distrobox container on an Arch Linux host. The host runs KDE Plasma and had no GNOME Shell installed when this was written, so shell changes need a GNOME container (see Testing), session or VM. Don't claim a shell change works unless it was tested there.
 
-## Planned Structure
+## Project Structure
 
 | Path | Purpose | Install target |
 |------|---------|----------------|
 | `gnome-shell/` | Shell theme (`gnome-shell.css` + SVG assets) | `~/.themes/TronLegacy/gnome-shell/` |
 | `gtk/TronLegacy/` | `index.theme`, `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` | `~/.themes/TronLegacy/` |
-| `icons/` | Icon theme and its generator | `~/.local/share/icons/TronLegacy/` |
-| `cursors/` | Cursor theme and its generator | `~/.local/share/icons/TronLegacy_cursors/` |
-| `wallpaper/` | SVG wallpapers + GNOME background XML | `~/.local/share/backgrounds/`, `~/.local/share/gnome-background-properties/` |
-| `terminal/` | Terminal palettes | depends on the terminal |
+| `icons/` | Icon theme, written by `generate-icons.py` | `~/.local/share/icons/TronLegacy/` |
+| `cursors/` | SVG sources in `src/`, written by `generate-cursors.py` | `~/.local/share/icons/TronLegacy_cursors/` |
+| `wallpaper/` | SVG wallpapers + GNOME background XML | `~/.local/share/backgrounds/tron-legacy/`, `~/.local/share/gnome-background-properties/` |
+| `terminal/` | Ptyxis palette, GNOME Terminal profile | `~/.local/share/org.gnome.Ptyxis/palettes/`, GNOME Terminal is loaded by hand |
 | `gtksourceview/` | Style scheme for GNOME Text Editor | `~/.local/share/gtksourceview-5/styles/` |
 | `vim/`, `nvim/`, `vscode/` | Editor themes | depends on the editor |
 | `extension/` | Container monitor (GNOME Shell extension) | `~/.local/share/gnome-shell/extensions/<uuid>/` |
-| `install.sh` | Installer and uninstaller | |
+| `tests/`, `.github/workflows/ci.yml` | Checks, see Testing | |
+| `screenshots/` | Images for the README | |
+| `install.sh` | Installer: no option copies files, `--apply` activates, `--uninstall` reverts | |
 
 ## Design Language
 
@@ -52,26 +54,54 @@ Keep these in sync across all components.
 
 ## GNOME Specifics
 
+- **The Shell theme is an override.** GNOME Shell loads `gnome-shell.css` on top of its built-in stylesheet, and any rule in it beats the built-in ones regardless of specificity. Only recolor, and when setting a background also define `:hover`, `:active` and `:checked`.
 - **Shell CSS is not GTK CSS.** GNOME Shell uses its own toolkit (St) with a limited CSS subset. Class names change between GNOME releases, so check them against the `gnome-shell` source for the targeted version.
 - **Shell themes** need the User Themes extension (`user-theme@gnome-shell-extensions.gcampax.github.com`).
-- **libadwaita ignores `gtk-theme`.** Its apps read `~/.config/gtk-4.0/gtk.css`. Prefer overriding libadwaita's named colors over styling individual widgets.
+- **libadwaita ignores `gtk-theme`.** Its apps read `~/.config/gtk-4.0/gtk.css`. This file is `gtk-4.0/tron.css`, which must only recolor. `gtk-4.0/gtk.css` imports it and adds the widget styles for plain GTK 4 apps. Colors are listed twice in `tron.css`, as named colors and as CSS variables. Keep both in sync.
 - **Title bars** are drawn by GTK / libadwaita, so style them in the GTK CSS.
 - **Icons** inherit `Adwaita,hicolor` for anything not covered.
 - **Cursors** must be Xcursor files, built from the SVG sources at install time.
 - **Lock screen** belongs to GNOME Shell, the **login screen** to GDM.
 - **Extensions** use ES modules (GNOME 45+). List only tested versions under `shell-version` in `metadata.json`.
-- **Supported GNOME versions are not decided yet.** Settle this before starting the Shell theme.
+- **The Shell accent color** cannot be set from CSS (`-st-accent-color` comes from the GNOME setting), so accented elements need explicit colors.
 
-### Applying Themes for Testing
+## Testing
+
+CI runs these on every push to `main`, on pull requests and weekly. The weekly run uses the then current GNOME release, so it shows when a new release breaks the theme.
+
+| Script | Checks | Needs |
+|--------|--------|-------|
+| `tests/check.py` | Required files, icons and cursors, palette, generated SVGs, metadata, doc links | Python only |
+| `tests/gtk.py` | GTK CSS parses without errors | GTK 3 and 4, a display (`xvfb-run`) |
+| `tests/installer.sh` | Install, `--apply` and `--uninstall` in a temporary home | GNOME schemas, dconf, librsvg |
+| `tests/editors.sh` | Vim, Neovim and GtkSourceView schemes load | the editors |
+| `tests/shell.sh` | Headless GNOME Shell with theme and extension, selector names, screenshots | root in a container |
+
+Run `python3 tests/check.py` after every change. The package lists for the others are in `ci.yml`. To run one locally:
 
 ```bash
-gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-gsettings set org.gnome.desktop.interface gtk-theme 'TronLegacy'
-gsettings set org.gnome.desktop.interface icon-theme 'TronLegacy'
-gsettings set org.gnome.desktop.interface cursor-theme 'TronLegacy_cursors'
+podman run --rm -v "$PWD:/repo:ro" -w /repo archlinux:latest bash -c \
+  'pacman -Syu --noconfirm <packages> && bash tests/shell.sh'
 ```
 
-GTK CSS can be checked without GNOME by running an app with `GTK_THEME=TronLegacy`, or with the GTK Inspector (`GTK_DEBUG=interactive <app>`).
+- **New icon, cursor or file:** add it to the lists in `tests/check.py` if the theme is incomplete without it.
+- **New GNOME version:** the Shell job fails with `OUT OF DATE`. Check the screenshots attached to the CI run, then add the version to `shell-version` in the extension's `metadata.json`.
+
+For manual checks:
+
+- **GTK:** run an app with `GTK_THEME=TronLegacy`, or use the GTK Inspector (`GTK_DEBUG=interactive <app>`). For libadwaita apps, test `~/.config/gtk-4.0/gtk.css` instead.
+- **Shell:** works without a display in a container that has `gnome-shell`, `gnome-shell-extensions`, a system D-Bus and a logind mock (`python -m dbusmock --system --template logind`). Run as a normal user inside `dbus-run-session`:
+  ```bash
+  gnome-shell --headless --unsafe-mode --virtual-monitor 1280x800 &
+  ./install.sh --apply
+  # Drive the UI
+  gdbus call --session -d org.gnome.Shell -o /org/gnome/Shell \
+    -m org.gnome.Shell.Eval 'Main.overview.show()'
+  # Screenshot: include cursor, flash, file
+  gdbus call --session -d org.gnome.Shell.Screenshot -o /org/gnome/Shell/Screenshot \
+    -m org.gnome.Shell.Screenshot.Screenshot false false /tmp/shot.png
+  ```
+- **Installer:** never test `--apply` on the developer's own desktop. Use a container and check that `--uninstall` restores settings and files.
 
 ## Rules
 

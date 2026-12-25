@@ -1,0 +1,7 @@
+{
+  "uuid": "tron-container-monitor@tron-legacy",
+  "name": "Tron Container Monitor",
+  "description": "Shows live CPU and memory usage of running Podman and Distrobox containers in the top bar.",
+  "shell-version": ["51"],
+  "url": "https://github.com/chasperli/tron-legacy-gnome-theme"
+}

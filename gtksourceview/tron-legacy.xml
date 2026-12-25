@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="tron-legacy" name="Tron Legacy" version="1.0">
+  <author>Lukas</author>
+  <description>Dark, neon-cyan color scheme inspired by Tron: Legacy</description>
+
+  <metadata>
+    <property name="variant">dark</property>
+  </metadata>
+
+  <color name="bg" value="#050A0E"/>
+  <color name="card" value="#0A141E"/>
+  <color name="cyan" value="#00F5FF"/>
+  <color name="cyan_med" value="#0096A8"/>
+  <color name="cyan_dim" value="#004858"/>
+  <color name="cyan_dark" value="#003848"/>
+  <color name="fg" value="#B4DCEB"/>
+  <color name="fg_cyan" value="#80E8F0"/>
+  <color name="fg_dim" value="#507080"/>
+  <color name="orange" value="#FF9500"/>
+  <color name="orange_light" value="#FFB340"/>
+  <color name="red" value="#FF5050"/>
+  <color name="green" value="#00C8A0"/>
+  <color name="green_light" value="#00F5B4"/>
+
+  <style name="text" foreground="fg" background="bg"/>
+  <style name="selection" background="cyan_dim"/>
+  <style name="cursor" foreground="cyan"/>
+  <style name="secondary-cursor" foreground="cyan_med"/>
+  <style name="current-line" background="card"/>
+  <style name="current-line-number" foreground="cyan" background="card" bold="true"/>
+  <style name="line-numbers" foreground="fg_dim" background="bg"/>
+  <style name="background-pattern" background="card"/>
+  <style name="right-margin" foreground="cyan_dim" background="cyan_dim"/>
+  <style name="draw-spaces" foreground="cyan_dim"/>
+  <style name="bracket-match" foreground="cyan" background="cyan_dark" bold="true"/>
+  <style name="bracket-mismatch" foreground="bg" background="red" bold="true"/>
+  <style name="search-match" foreground="bg" background="orange_light"/>
+
+  <style name="def:comment" foreground="fg_dim" italic="true"/>
+  <style name="def:shebang" foreground="fg_dim" bold="true"/>
+  <style name="def:doc-comment-element" foreground="cyan_med"/>
+  <style name="def:string" foreground="green"/>
+  <style name="def:special-char" foreground="green_light"/>
+  <style name="def:constant" foreground="orange_light"/>
+  <style name="def:number" foreground="orange_light"/>
+  <style name="def:boolean" foreground="orange"/>
+  <style name="def:keyword" foreground="cyan" bold="true"/>
+  <style name="def:statement" foreground="cyan" bold="true"/>
+  <style name="def:operator" foreground="cyan_med"/>
+  <style name="def:type" foreground="fg_cyan" bold="true"/>
+  <style name="def:function" foreground="fg_cyan"/>
+  <style name="def:builtin" foreground="fg_cyan"/>
+  <style name="def:identifier" foreground="fg_cyan"/>
+  <style name="def:preprocessor" foreground="orange"/>
+  <style name="def:heading" foreground="cyan" bold="true"/>
+  <style name="def:link-text" foreground="cyan"/>
+  <style name="def:link-destination" foreground="cyan_med" underline="single"/>
+  <style name="def:list-marker" foreground="orange"/>
+  <style name="def:error" foreground="red" underline="error"/>
+  <style name="def:warning" foreground="orange" underline="error"/>
+  <style name="def:note" foreground="bg" background="orange" bold="true"/>
+  <style name="def:deletion" foreground="red"/>
+  <style name="def:insertion" foreground="green"/>
+  <style name="def:emphasis" italic="true"/>
+  <style name="def:strong-emphasis" bold="true"/>
+</style-scheme>

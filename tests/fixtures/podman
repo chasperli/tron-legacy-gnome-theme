@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stands in for podman in the Shell test: four containers covering all levels
+cat <<'JSON'
+[
+ {"id": "a1", "name": "dev-box", "cpu_percent": "12.50%", "mem_usage": "245MB / 4GB", "mem_percent": "6.10%"},
+ {"id": "b2", "name": "postgres", "cpu_percent": "72.00%", "mem_usage": "890MB / 2GB", "mem_percent": "43.50%"},
+ {"id": "c3", "name": "build", "cpu_percent": "310.20%", "mem_usage": "3.6GB / 4GB", "mem_percent": "90.00%"},
+ {"id": "d4", "name": "idle", "cpu_percent": "0.00%", "mem_usage": "0B / 0B", "mem_percent": "--"}
+]
+JSON
