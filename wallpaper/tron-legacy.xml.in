@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Tron Legacy Grid</name>
+    <filename>@DIR@/tron-legacy-grid.svg</filename>
+    <filename-dark>@DIR@/tron-legacy-grid.svg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#050A0E</pcolor>
+    <scolor>#050A0E</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Tron Legacy CLU</name>
+    <filename>@DIR@/tron-legacy-clu.svg</filename>
+    <filename-dark>@DIR@/tron-legacy-clu.svg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#050A0E</pcolor>
+    <scolor>#050A0E</scolor>
+  </wallpaper>
+</wallpapers>

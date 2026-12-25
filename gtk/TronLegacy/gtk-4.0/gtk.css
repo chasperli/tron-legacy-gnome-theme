@@ -1,0 +1,83 @@
+/*
+ * Tron Legacy: theme for plain GTK 4 apps (those not using libadwaita)
+ *
+ * Builds on GTK's own dark theme and only recolors it. libadwaita apps ignore
+ * this file; they are covered by tron.css alone.
+ */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
+@import url("tron.css");
+
+window, .background { background-color: #050A0E; color: #B4DCEB; }
+.view, textview > text, listview, gridview, columnview, list { background-color: #050A0E; color: #B4DCEB; }
+
+headerbar, .titlebar {
+    background: #0A141E;
+    color: #80E8F0;
+    border-bottom: 1px solid #004858;
+    box-shadow: none;
+}
+headerbar:backdrop { background: #050A0E; color: #507080; border-bottom-color: #003848; }
+
+button:not(.flat), menubutton > button:not(.flat) {
+    background-image: none;
+    background-color: #0A141E;
+    color: #80E8F0;
+    border: 1px solid #004858;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:hover:not(:disabled) { background-image: none; background-color: #003848; color: #00F5FF; border-color: #0096A8; }
+button:active:not(:disabled), button:checked:not(:disabled) { background-image: none; background-color: #004858; color: #00F5FF; border-color: #00F5FF; }
+button:disabled { color: #507080; border-color: #003848; }
+button.suggested-action:not(:disabled) { background-color: #00F5FF; color: #050A0E; border-color: #00F5FF; }
+button.destructive-action:not(:disabled) { background-color: #FF3030; color: #050A0E; border-color: #FF3030; }
+windowcontrols > button:not(.flat) { background: none; border: none; }
+
+entry, spinbutton:not(.vertical) {
+    background-color: #0A141E;
+    color: #B4DCEB;
+    border-color: #004858;
+    caret-color: #00F5FF;
+    box-shadow: none;
+}
+entry:focus-within, spinbutton:not(.vertical):focus-within { border-color: #00F5FF; outline-color: alpha(#00F5FF, 0.4); }
+spinbutton:not(.vertical) > button { background: none; border-color: #004858; }
+
+check, radio { background-image: none; background-color: #0A141E; border-color: #0096A8; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate { background-image: none; background-color: #00F5FF; color: #050A0E; border-color: #00F5FF; }
+switch { background-color: #003848; border-color: #004858; }
+switch > slider { background-image: none; background-color: #80E8F0; border-color: transparent; }
+switch:checked { background-color: #00F5FF; border-color: #00F5FF; }
+switch:checked > slider { background-color: #050A0E; }
+
+scale > trough, progressbar > trough, levelbar > trough { background-color: #003848; border-color: #004858; }
+scale > trough > highlight, progressbar > trough > progress { background-image: none; background-color: #00F5FF; border-color: #00F5FF; }
+scale > trough > slider { background-image: none; background-color: #80E8F0; border-color: #0096A8; box-shadow: none; }
+
+row:selected, listview > row:selected, columnview row:selected, gridview > child:selected, treeview.view:selected {
+    background-color: #003848;
+    color: #00F5FF;
+}
+
+notebook > header { background-color: #0A141E; border-color: #004858; }
+notebook > header > tabs > tab { color: #507080; }
+notebook > header > tabs > tab:hover { color: #80E8F0; }
+notebook > header > tabs > tab:checked { color: #00F5FF; }
+notebook > header.top > tabs > tab:hover { box-shadow: inset 0 -3px #004858; }
+notebook > header.bottom > tabs > tab:hover { box-shadow: inset 0 3px #004858; }
+notebook > header.left > tabs > tab:hover { box-shadow: inset -3px 0 #004858; }
+notebook > header.right > tabs > tab:hover { box-shadow: inset 3px 0 #004858; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px #00F5FF; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px #00F5FF; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 #00F5FF; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 #00F5FF; }
+notebook > stack:not(:only-child) { background-color: #050A0E; }
+
+popover > contents, popover > arrow { background-color: #0A141E; color: #B4DCEB; }
+modelbutton:hover, popover.menu modelbutton:selected { background-color: #003848; color: #00F5FF; }
+separator { background-color: #004858; }
+scrollbar { background-color: transparent; border-color: transparent; }
+scrollbar > range > trough > slider { background-color: #0096A8; }
+scrollbar > range > trough > slider:hover { background-color: #00F5FF; }
+link, button.link, button.link:hover { color: #00F5FF; background: none; border: none; }
+frame, .frame { border-color: #004858; }

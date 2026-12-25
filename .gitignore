@@ -1,0 +1,8 @@
+# Built by install.sh
+cursors/TronLegacy_cursors/cursors/
+
+__pycache__/
+*~
+*.swp
+.vscode/
+.idea/

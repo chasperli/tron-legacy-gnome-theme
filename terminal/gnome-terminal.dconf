@@ -1,0 +1,13 @@
+[/]
+visible-name='Tron Legacy'
+use-theme-colors=false
+background-color='#050A0E'
+foreground-color='#80E8F0'
+bold-color-same-as-fg=true
+cursor-colors-set=true
+cursor-background-color='#00F5FF'
+cursor-foreground-color='#050A0E'
+highlight-colors-set=true
+highlight-background-color='#004858'
+highlight-foreground-color='#B4DCEB'
+palette=['#050A0E', '#C83232', '#00C8A0', '#C88C00', '#0096C8', '#9600C8', '#00B4D2', '#80E8F0', '#284150', '#FF5050', '#00F5B4', '#FFA500', '#00BFFF', '#C850FF', '#00F5FF', '#B4F8FF']

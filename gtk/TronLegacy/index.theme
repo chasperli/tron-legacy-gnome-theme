@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Tron Legacy
+Comment=Dark, neon-cyan theme inspired by Tron: Legacy
+
+[X-GNOME-Metatheme]
+GtkTheme=TronLegacy
+IconTheme=TronLegacy
+CursorTheme=TronLegacy_cursors

@@ -1,0 +1,365 @@
+/*
+ * Tron Legacy: GNOME Shell theme
+ *
+ * GNOME Shell applies this file on top of its built-in stylesheet, so it only
+ * recolors. Sizes and layout stay with GNOME Shell. Any rule here beats the
+ * built-in one regardless of specificity: a selector that sets a background
+ * must therefore also define its :hover / :active / :checked states.
+ */
+
+stage { color: #B4DCEB; }
+
+/* ── Top bar ───────────────────────────────────────────────────────────── */
+#panel {
+  background-color: #050A0E;
+  box-shadow: 0 1px 0 0 #004858;
+}
+#panel:overview,
+#panel.unlock-screen,
+#panel.login-screen {
+  background-color: transparent;
+  box-shadow: none;
+}
+#panel .panel-button,
+#panel .panel-button.clock-display { color: #80E8F0; }
+#panel .panel-button:hover,
+#panel .panel-button:focus,
+#panel .panel-button:active,
+#panel .panel-button:checked { color: #00F5FF; }
+/* GNOME Shell paints the pill behind a button as an inset shadow */
+#panel .panel-button:hover,
+#panel .panel-button:focus,
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:focus .clock { box-shadow: inset 0 0 0 100px rgba(0, 245, 255, 0.12); }
+#panel .panel-button:active,
+#panel .panel-button:checked,
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock { box-shadow: inset 0 0 0 100px #003848; }
+#panel .panel-button.screen-recording-indicator { color: #050A0E; box-shadow: inset 0 0 0 100px #FF3030; }
+#panel .panel-button.screen-sharing-indicator { color: #050A0E; box-shadow: inset 0 0 0 100px #FF9500; }
+#panel .panel-button#panelActivities .workspace-dot { background-color: #00F5FF; }
+#panel .privacy-indicator { color: #FF9500; }
+
+/* ── Generic buttons ───────────────────────────────────────────────────── */
+.button,
+.icon-button,
+.modal-dialog-button,
+.notification-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-close-button,
+.message-notification-group .message-collapse-button,
+.background-app-item .icon-button,
+.app-folder-dialog .icon-button,
+.system-action-icon,
+.login-dialog-button {
+  color: #80E8F0;
+  background-color: rgba(0, 150, 168, 0.2);
+}
+.button:hover, .button:focus,
+.icon-button:hover, .icon-button:focus,
+.modal-dialog-button:hover, .modal-dialog-button:focus,
+.notification-button:hover, .notification-button:focus,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-close-button:hover,
+.message-notification-group .message-collapse-button:hover,
+.background-app-item .icon-button:hover,
+.app-folder-dialog .icon-button:hover,
+.login-dialog-button:hover, .login-dialog-button:focus {
+  color: #00F5FF;
+  background-color: rgba(0, 245, 255, 0.2);
+}
+.button:active, .button:checked,
+.icon-button:active, .icon-button:checked,
+.modal-dialog-button:active,
+.notification-button:active,
+.login-dialog-button:active {
+  color: #050A0E;
+  background-color: #00F5FF;
+}
+.button:insensitive,
+.icon-button:insensitive,
+.modal-dialog-button:insensitive,
+.login-dialog-button:insensitive {
+  color: #507080;
+  background-color: rgba(0, 72, 88, 0.2);
+}
+.icon-button.flat { background-color: transparent; }
+.icon-button.flat:hover, .icon-button.flat:focus { background-color: rgba(0, 245, 255, 0.15); }
+.modal-dialog-button:default {
+  color: #050A0E;
+  background-color: #00F5FF;
+}
+.modal-dialog-button:default:hover,
+.modal-dialog-button:default:focus {
+  color: #050A0E;
+  background-color: #80E8F0;
+}
+
+/* ── Entries, switches, sliders ────────────────────────────────────────── */
+StEntry,
+.search-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.login-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry {
+  color: #B4DCEB;
+  background-color: #0A141E;
+  border: 1px solid #004858;
+  selection-background-color: #0096A8;
+  selected-color: #050A0E;
+}
+StEntry:hover, .search-entry:hover { border-color: #0096A8; }
+StEntry:focus,
+.search-entry:focus,
+.app-folder-dialog .folder-name-container .folder-name-entry:focus,
+.login-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus {
+  border-color: #00F5FF;
+  box-shadow: 0 0 6px 0 rgba(0, 245, 255, 0.4);
+}
+StEntry StLabel.hint-text, .search-entry StLabel.hint-text { color: #507080; }
+StEntry StIcon.capslock-warning, .caps-lock-warning-label { color: #FF9500; warning-color: #FF9500; }
+
+.toggle-switch { color: #80E8F0; background: #003848; }
+.toggle-switch .handle { background: #80E8F0; }
+.toggle-switch:checked { color: #050A0E; background: #00F5FF; }
+.toggle-switch:checked .handle { background: #050A0E; }
+
+.check-box StIcon { border-color: #0096A8; }
+.check-box:checked StIcon { color: #050A0E; background-color: #00F5FF; border-color: transparent; }
+
+.slider {
+  color: #80E8F0;
+  -barlevel-background-color: #003848;
+  -barlevel-active-background-color: #00F5FF;
+  -barlevel-overdrive-color: #FF3030;
+}
+.slider:hover { color: #00F5FF; }
+
+StScrollBar > .vhandle, StScrollBar > .hhandle { background-color: #004858; }
+StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: #0096A8; }
+StScrollBar > .vhandle:active, StScrollBar > .hhandle:active { background-color: #00F5FF; }
+
+.shell-link { color: #00F5FF; }
+.url-highlighter { link-color: #00F5FF; }
+
+/* ── Menus and quick settings ──────────────────────────────────────────── */
+.popup-menu { color: #B4DCEB; }
+.popup-menu-content,
+.candidate-popup-content {
+  background-color: #0A141E;
+  border: 1px solid #004858;
+  box-shadow: 0 0 12px 0 rgba(0, 245, 255, 0.12);
+}
+.popup-menu-item { color: #B4DCEB; background-color: transparent; }
+.popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected {
+  color: #00F5FF;
+  background-color: rgba(0, 245, 255, 0.12);
+}
+.popup-menu-item:active { color: #00F5FF; background-color: rgba(0, 245, 255, 0.22); }
+.popup-menu-item:checked { color: #00F5FF; background-color: #003848; }
+.popup-menu-item:insensitive { color: #507080; }
+.popup-sub-menu { background-color: #050A0E; }
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: #004858; }
+
+.quick-toggle {
+  color: #80E8F0;
+  background-color: rgba(0, 72, 88, 0.35);
+}
+.quick-toggle:hover, .quick-toggle:focus { color: #00F5FF; background-color: rgba(0, 150, 168, 0.35); }
+.quick-toggle:active { color: #00F5FF; background-color: rgba(0, 150, 168, 0.5); }
+.quick-toggle:checked { color: #050A0E; background-color: #00F5FF; }
+.quick-toggle:checked:hover, .quick-toggle:checked:focus { color: #050A0E; background-color: #80E8F0; }
+.quick-toggle:insensitive { color: #507080; background-color: rgba(0, 72, 88, 0.15); }
+.quick-toggle-has-menu .quick-toggle-menu-button { color: #80E8F0; background-color: rgba(0, 72, 88, 0.6); }
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus { color: #00F5FF; background-color: rgba(0, 150, 168, 0.5); }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked { color: #050A0E; background-color: #00F5FF; }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover { color: #050A0E; background-color: #80E8F0; }
+.quick-toggle-has-menu .quick-toggle-separator { background-color: #0096A8; }
+.quick-toggle-menu {
+  color: #B4DCEB;
+  background-color: #050A0E;
+  border: 1px solid #004858;
+}
+.quick-toggle-menu .header .icon { color: #80E8F0; background-color: #003848; }
+.quick-toggle-menu .header .icon.active { color: #050A0E; background-color: #00F5FF; }
+.device-subtitle { color: #507080; }
+
+/* ── Calendar and notifications ────────────────────────────────────────── */
+.message-list { border-color: #004858; }
+.message-list .message-list-placeholder { color: #507080; }
+.message,
+.events-button,
+.world-clocks-button,
+.weather-button {
+  color: #B4DCEB;
+  background-color: #0A141E;
+  border: 1px solid #004858;
+}
+.message:hover, .message:focus,
+.events-button:hover, .events-button:focus,
+.world-clocks-button:hover, .world-clocks-button:focus,
+.weather-button:hover, .weather-button:focus {
+  color: #B4DCEB;
+  background-color: #003848;
+  border-color: #0096A8;
+}
+.message:active, .events-button:active, .world-clocks-button:active, .weather-button:active {
+  background-color: #004858;
+}
+.message:second-in-stack, .message:lower-in-stack { background-color: #0A141E; border-color: #003848; }
+.message.critical, .notification-banner.critical { border-color: #FF9500; }
+.message .message-header,
+.message .message-header .message-header-content .event-time,
+.events-button .events-box .events-title,
+.events-button .events-box .events-list .event-box .event-time,
+.events-button .events-box .events-list .event-placeholder,
+.world-clocks-button .world-clocks-header,
+.world-clocks-button .world-clocks-grid .world-clocks-timezone,
+.weather-button .weather-box .weather-header-box .weather-header { color: #0096A8; }
+.message .message-box .message-icon.message-themed-icon { background-color: #003848; }
+.notification-banner { box-shadow: 0 0 12px 0 rgba(0, 245, 255, 0.2); }
+
+.datemenu-today-button { color: #B4DCEB; background-color: transparent; }
+.datemenu-today-button:hover, .datemenu-today-button:focus { color: #00F5FF; background-color: rgba(0, 245, 255, 0.12); }
+.calendar .calendar-month-header .calendar-month-label { color: #00F5FF !important; }
+.calendar .calendar-month-header .calendar-month-label { background-color: transparent; }
+.calendar .calendar-month-header .pager-button { color: #80E8F0; background-color: transparent; }
+.calendar .calendar-month-header .pager-button:hover,
+.calendar .calendar-month-header .pager-button:focus { color: #00F5FF; background-color: rgba(0, 245, 255, 0.15); }
+.calendar .calendar-day-heading { color: #0096A8; background-color: transparent; }
+.calendar .calendar-day { color: #B4DCEB; background-color: transparent; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus { color: #00F5FF; background-color: rgba(0, 245, 255, 0.15); }
+.calendar .calendar-day:active, .calendar .calendar-day:selected { color: #00F5FF; background-color: #004858; }
+.calendar .calendar-day.calendar-weekend { color: #80E8F0; }
+.calendar .calendar-day.calendar-other-month,
+.calendar .calendar-day.calendar-other-month.calendar-weekend { color: #507080; }
+.calendar .calendar-day.calendar-today { color: #050A0E !important; background-color: #00F5FF !important; }
+.calendar .calendar-day.calendar-today:hover,
+.calendar .calendar-day.calendar-today:focus { background-color: #80E8F0 !important; }
+.calendar .calendar-week-number { color: #0096A8; background-color: #003848; }
+
+/* ── Dialogs, OSD, switchers ───────────────────────────────────────────── */
+.modal-dialog {
+  color: #B4DCEB;
+  background-color: #0A141E;
+  border: 1px solid #0096A8;
+  box-shadow: 0 0 24px 0 rgba(0, 245, 255, 0.15);
+}
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description,
+.run-dialog .run-dialog-description { color: #80E8F0; }
+.end-session-dialog .end-session-dialog-battery-warning,
+.end-session-dialog .dialog-list-title,
+.prompt-dialog .prompt-dialog-error-label { color: #FF9500; background-color: rgba(255, 149, 0, 0.1); }
+.prompt-dialog .prompt-dialog-info-label { color: #80E8F0; background-color: rgba(0, 245, 255, 0.1); }
+
+.osd-window,
+.resize-popup,
+.workspace-switcher,
+.switcher-list,
+.screenshot-ui-panel {
+  color: #80E8F0;
+  background-color: rgba(10, 20, 30, 0.96);
+  border: 1px solid #004858;
+}
+.osd-window .level {
+  -barlevel-background-color: #003848;
+  -barlevel-active-background-color: #00F5FF;
+  -barlevel-overdrive-color: #FF3030;
+}
+.osd-monitor-label, .osd-break-countdown-label { color: #050A0E; background-color: #00F5FF; }
+.switcher-list .item-box { color: #80E8F0; }
+.switcher-list .item-box:hover { background-color: rgba(0, 245, 255, 0.1); }
+.switcher-list .item-box:selected, .switcher-list .item-box:outlined {
+  color: #00F5FF;
+  background-color: #003848;
+  box-shadow: inset 0 0 0 1px #00F5FF;
+}
+.switcher-list .separator { background: #004858; }
+.switcher-arrow { color: #0096A8; border-color: #0096A8; }
+.switcher-arrow:highlighted { color: #00F5FF; border-color: #00F5FF; }
+.cycler-highlight { border-color: #00F5FF; }
+.ws-switcher-indicator { background-color: #004858; }
+.ws-switcher-indicator:active { background-color: #00F5FF; }
+
+.dash-label, .window-caption, .screenshot-ui-tooltip {
+  color: #80E8F0;
+  background-color: rgba(5, 10, 14, 0.95);
+  border: 1px solid #0096A8;
+}
+
+.tile-preview, .select-area-rubberband {
+  background-color: rgba(0, 245, 255, 0.15);
+  border: 1px solid #00F5FF;
+}
+.ripple-box, .ripple-pointer-location {
+  background-color: rgba(0, 245, 255, 0.2);
+  box-shadow: 0 0 2px 2px rgba(0, 245, 255, 0.3);
+}
+
+.screenshot-ui-type-button { color: #80E8F0; background-color: transparent; }
+.screenshot-ui-type-button:hover, .screenshot-ui-type-button:focus { color: #00F5FF; background-color: rgba(0, 245, 255, 0.12); }
+.screenshot-ui-type-button:checked { color: #00F5FF; background-color: #003848; }
+.screenshot-ui-type-button:insensitive { color: #507080; }
+.screenshot-ui-capture-button { border-color: #00F5FF; }
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle { background-color: #00F5FF; }
+.screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle { background-color: #FF3030; }
+.screenshot-ui-area-selector .screenshot-ui-area-indicator-selection { border-color: #00F5FF; }
+.screenshot-ui-area-selector-handle { background-color: #00F5FF; }
+
+/* ── Overview ──────────────────────────────────────────────────────────── */
+#overviewGroup { background-color: #050A0E; }
+.workspace-background { box-shadow: 0 0 16px 0 rgba(0, 245, 255, 0.2); }
+.workspace-animation { background-color: #050A0E; }
+.workspace-thumbnails .workspace-thumbnail { background-color: #0A141E; border: 1px solid #004858; }
+.workspace-thumbnail-indicator { border-color: #00F5FF; }
+
+#dash .dash-background { background-color: #0A141E; border: 1px solid #004858; }
+#dash .dash-separator { background-color: #004858; }
+#dash .dash-item-container .show-apps .overview-icon { color: #00F5FF; background-color: transparent; }
+#dash .dash-item-container .overview-tile .overview-icon { color: #80E8F0; background-color: transparent; }
+#dash .dash-item-container .show-apps:hover .overview-icon,
+#dash .dash-item-container .show-apps:focus .overview-icon,
+#dash .dash-item-container .show-apps:checked .overview-icon,
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .overview-tile:focus .overview-icon { background-color: rgba(0, 245, 255, 0.15); }
+.app-grid-running-dot { background-color: #00F5FF; }
+
+.overview-tile { color: #B4DCEB; }
+.overview-tile:hover, .overview-tile:focus, .overview-tile:selected { color: #00F5FF; background-color: rgba(0, 245, 255, 0.12); }
+.overview-tile:active { color: #00F5FF; background-color: rgba(0, 245, 255, 0.22); }
+#dash .dash-item-container .overview-tile { background-color: transparent; }
+.app-folder { background-color: #0A141E; }
+.app-folder:hover, .app-folder:focus { background-color: #003848; }
+.app-folder-dialog { color: #B4DCEB; background-color: #0A141E; box-shadow: inset 0 0 0 1px #004858; }
+.page-indicator .page-indicator-icon { background-color: #00F5FF; }
+.page-navigation-arrow, .app-folder-dialog .page-navigation-arrow { color: #80E8F0; background-color: transparent; }
+.page-navigation-arrow:hover { color: #00F5FF; background-color: rgba(0, 245, 255, 0.15); }
+
+.search-section-content { color: #B4DCEB; background-color: #0A141E; border: 1px solid #004858; }
+.search-statustext { color: #507080; }
+.list-search-result .list-search-result-description { color: #507080; }
+.list-search-result:hover, .list-search-result:focus, .list-search-result:selected,
+.search-provider-icon:hover, .search-provider-icon:focus,
+.grid-search-result:hover, .grid-search-result:focus, .grid-search-result:selected {
+  color: #00F5FF;
+  background-color: rgba(0, 245, 255, 0.12);
+}
+
+.window-close, .screenshot-ui-close-button { color: #80E8F0; background-color: #0A141E; border: 1px solid #0096A8; }
+.window-close:hover, .screenshot-ui-close-button:hover { color: #050A0E; background-color: #00F5FF; }
+.window-close:active, .screenshot-ui-close-button:active { color: #050A0E; background-color: #80E8F0; }
+
+/* ── Lock screen (only shown if the theme is active there) ─────────────── */
+#lockDialogGroup { background-color: #050A0E; }
+.unlock-dialog-clock { color: #00F5FF; }
+.user-icon { color: #80E8F0; background-color: #003848; }
+.user-icon.user-avatar { box-shadow: inset 0 0 0 1px #0096A8; }
+
+/* ── On-screen keyboard ────────────────────────────────────────────────── */
+#keyboard { background-color: #050A0E; box-shadow: inset 0 1px 0 0 #004858; }
+.keyboard-key { color: #80E8F0; background-color: #0A141E; }
+.keyboard-key:hover, .keyboard-key:focus { color: #00F5FF; background-color: #003848; }
+.keyboard-key:active, .keyboard-key:checked, .keyboard-key:latched,
+.keyboard-key.default-key:latched { color: #050A0E; background-color: #00F5FF; }

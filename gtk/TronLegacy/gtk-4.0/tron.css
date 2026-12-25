@@ -1,0 +1,150 @@
+/*
+ * Tron Legacy: shared GTK 4 / libadwaita part
+ *
+ * install.sh --apply copies this file to ~/.config/gtk-4.0/, where every GTK 4
+ * app reads it. It therefore only recolors: no paddings, no widget geometry.
+ * Named colors serve libadwaita < 1.6, the variables below newer versions.
+ */
+
+@define-color accent_color #00F5FF;
+@define-color accent_bg_color #00F5FF;
+@define-color accent_fg_color #050A0E;
+@define-color destructive_color #FF5050;
+@define-color destructive_bg_color #FF3030;
+@define-color destructive_fg_color #050A0E;
+@define-color success_color #00C8A0;
+@define-color success_bg_color #00C8A0;
+@define-color success_fg_color #050A0E;
+@define-color warning_color #FF9500;
+@define-color warning_bg_color #FF9500;
+@define-color warning_fg_color #050A0E;
+@define-color error_color #FF5050;
+@define-color error_bg_color #FF3030;
+@define-color error_fg_color #050A0E;
+
+@define-color window_bg_color #050A0E;
+@define-color window_fg_color #B4DCEB;
+@define-color view_bg_color #050A0E;
+@define-color view_fg_color #B4DCEB;
+@define-color headerbar_bg_color #0A141E;
+@define-color headerbar_fg_color #80E8F0;
+@define-color headerbar_border_color #004858;
+@define-color headerbar_backdrop_color #050A0E;
+@define-color headerbar_shade_color #004858;
+@define-color headerbar_darker_shade_color #004858;
+@define-color sidebar_bg_color #0A141E;
+@define-color sidebar_fg_color #B4DCEB;
+@define-color sidebar_backdrop_color #050A0E;
+@define-color sidebar_border_color #004858;
+@define-color sidebar_shade_color #003848;
+@define-color secondary_sidebar_bg_color #0A141E;
+@define-color secondary_sidebar_fg_color #B4DCEB;
+@define-color secondary_sidebar_backdrop_color #050A0E;
+@define-color secondary_sidebar_border_color #003848;
+@define-color secondary_sidebar_shade_color #003848;
+@define-color card_bg_color #0A141E;
+@define-color card_fg_color #B4DCEB;
+@define-color card_shade_color #003848;
+@define-color dialog_bg_color #0A141E;
+@define-color dialog_fg_color #B4DCEB;
+@define-color popover_bg_color #0A141E;
+@define-color popover_fg_color #B4DCEB;
+@define-color popover_shade_color #003848;
+@define-color thumbnail_bg_color #0A141E;
+@define-color thumbnail_fg_color #B4DCEB;
+@define-color overview_bg_color #050A0E;
+@define-color overview_fg_color #B4DCEB;
+@define-color active_toggle_bg_color #003848;
+@define-color active_toggle_fg_color #00F5FF;
+
+:root {
+    --accent-color: #00F5FF;
+    --accent-bg-color: #00F5FF;
+    --accent-fg-color: #050A0E;
+    --destructive-color: #FF5050;
+    --destructive-bg-color: #FF3030;
+    --destructive-fg-color: #050A0E;
+    --success-color: #00C8A0;
+    --success-bg-color: #00C8A0;
+    --success-fg-color: #050A0E;
+    --warning-color: #FF9500;
+    --warning-bg-color: #FF9500;
+    --warning-fg-color: #050A0E;
+    --error-color: #FF5050;
+    --error-bg-color: #FF3030;
+    --error-fg-color: #050A0E;
+    --window-bg-color: #050A0E;
+    --window-fg-color: #B4DCEB;
+    --view-bg-color: #050A0E;
+    --view-fg-color: #B4DCEB;
+    --headerbar-bg-color: #0A141E;
+    --headerbar-fg-color: #80E8F0;
+    --headerbar-border-color: #004858;
+    --headerbar-backdrop-color: #050A0E;
+    --headerbar-shade-color: #004858;
+    --headerbar-darker-shade-color: #004858;
+    --sidebar-bg-color: #0A141E;
+    --sidebar-fg-color: #B4DCEB;
+    --sidebar-backdrop-color: #050A0E;
+    --sidebar-border-color: #004858;
+    --sidebar-shade-color: #003848;
+    --secondary-sidebar-bg-color: #0A141E;
+    --secondary-sidebar-fg-color: #B4DCEB;
+    --secondary-sidebar-backdrop-color: #050A0E;
+    --secondary-sidebar-border-color: #003848;
+    --secondary-sidebar-shade-color: #003848;
+    --card-bg-color: #0A141E;
+    --card-fg-color: #B4DCEB;
+    --card-shade-color: #003848;
+    --dialog-bg-color: #0A141E;
+    --dialog-fg-color: #B4DCEB;
+    --popover-bg-color: #0A141E;
+    --popover-fg-color: #B4DCEB;
+    --popover-shade-color: #003848;
+    --thumbnail-bg-color: #0A141E;
+    --thumbnail-fg-color: #B4DCEB;
+    --overview-bg-color: #050A0E;
+    --overview-fg-color: #B4DCEB;
+    --active-toggle-bg-color: #003848;
+    --active-toggle-fg-color: #00F5FF;
+}
+
+/* ── Neon details ──────────────────────────────────────────────────────── */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) {
+    outline: 1px solid #004858;
+    outline-offset: -1px;
+}
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):backdrop {
+    outline-color: #003848;
+}
+
+.card,
+list.boxed-list,
+listview.boxed-list {
+    box-shadow: 0 0 0 1px #004858;
+}
+
+popover > contents {
+    border: 1px solid #004858;
+}
+
+popover > arrow {
+    border: 1px solid #004858;
+}
+
+tooltip,
+tooltip.background {
+    background-color: #0A141E;
+    color: #80E8F0;
+    border: 1px solid #0096A8;
+}
+
+button.suggested-action:hover:not(:disabled) {
+    box-shadow: 0 0 8px alpha(#00F5FF, 0.5);
+}
+
+selection,
+text > selection {
+    background-color: alpha(#00F5FF, 0.3);
+}
